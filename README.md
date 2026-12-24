@@ -25,19 +25,21 @@ Hospitals, banks, factories, defence — entire industries are locked out of AI 
 
 ## Benchmark results
 
-Tested against [LongMemEval](https://arxiv.org/abs/2410.10813) — the standard benchmark for long-term memory systems. 90 questions across 6 categories, compared against [Supermemory](https://supermemory.ai) (funded startup, cloud infrastructure).
+Tested against [LongMemEval](https://arxiv.org/abs/2410.10813) — the standard benchmark for long-term memory systems. greymemory was scored on a 90-question subset: 15 from each of 6 categories. [Supermemory](https://supermemory.ai) figures are its own published results, shown for reference.
 
-| Category | greymemory | Supermemory | Gap |
-|---|---|---|---|
-| single-session-user | **93.3%** | 97.1% | -3.8% |
-| single-session-assistant | **93.3%** | 96.4% | -3.1% |
-| knowledge-update | **80.0%** | 88.5% | -8.5% |
-| temporal-reasoning | **73.3%** | 76.7% | -3.4% |
-| single-session-preference | **66.7%** | 70.0% | -3.3% |
-| multi-session | **66.7%** | 71.4% | -4.7% |
-| **Overall** | **80.0%** | **83.4%** | **-3.4%** |
+| Category | greymemory (90-question subset) | Supermemory (published) |
+|---|---|---|
+| single-session-user | **93.3%** | 97.1% |
+| single-session-assistant | **93.3%** | 96.4% |
+| knowledge-update | **80.0%** | 88.5% |
+| temporal-reasoning | **73.3%** | 76.7% |
+| single-session-preference | **66.7%** | 70.0% |
+| multi-session | **66.7%** | 71.4% |
+| **Overall** | **78.9%** (71/90) | **83.4%** |
 
-96% of a funded startup's accuracy. Zero cloud dependency. $0.013 per session ingestion cost. SQLite on your own machine.
+The two columns come from separate runs on different question sets, so treat them as context, not a head-to-head result. With 15 questions per category, one answer moves a category score by 6.7 points.
+
+Zero cloud dependency. $0.013 per session ingestion cost. SQLite on your own machine.
 
 ---
 
@@ -500,7 +502,7 @@ ollama pull mxbai-embed-large
 - [x] Temporal reasoning — event_date extraction + timeline
 - [x] asOf time-travel queries
 - [x] Batch embedder
-- [x] LongMemEval benchmark (80.0% vs Supermemory 83.4%)
+- [x] LongMemEval benchmark (78.9% on a 90-question subset)
 - [x] Graph traversal — search expands seeds through `EXTENDS` edges and supersession chains
 - [x] Reranking — LLM-as-reranker (`rerank`) or pluggable `reranker` fn, plus adaptive topN for aggregation questions
 - [x] Multi-query expansion — LLM paraphrases unioned by best RRF score (`multiQuery`)
