@@ -71,7 +71,7 @@ const PAPER_BARS = [
 ]
 
 const HERO_STATS = [
-  ['80.0%', 'LongMemEval overall'],
+  ['78.9%', 'LongMemEval, 90 questions'],
   ['115k', 'tokens per haystack'],
   ['25,000+', 'memories in live demo'],
   ['1 file', 'SQLite · no cloud deps'],
@@ -528,7 +528,7 @@ const BENCH = [
 
 const BENCH_NOTES = [
   ['Paper’s harness', 'Evidence hidden among ~50 sessions per 115k-token haystack, scored by the official LLM-as-judge.'],
-  ['96% of cloud', 'Of a funded cloud memory startup’s accuracy — from SQLite on your machine.'],
+  ['How to read this', 'greymemory: a 90-question subset. Supermemory: its own published run. Context, not a head-to-head.'],
   ['$0.013 / session', 'Full ingestion cost, with per-phase token attribution built into the runner.'],
 ]
 
@@ -538,7 +538,7 @@ function Benchmark() {
       <div className="va-card pad">
         <table className="va-bench">
           <thead>
-            <tr><th>LongMemEval category</th><th>greymemory</th><th>Supermemory (cloud)</th></tr>
+            <tr><th>LongMemEval category</th><th>greymemory</th><th>Supermemory (published)</th></tr>
           </thead>
           <tbody>
             {BENCH.map(([cat, us, them]) => (
@@ -555,8 +555,8 @@ function Benchmark() {
               </tr>
             ))}
             <tr className="total">
-              <td>overall (90 questions)</td>
-              <td className="us"><span className="n">80.0%</span></td>
+              <td>overall (greymemory: 71 of 90)</td>
+              <td className="us"><span className="n">78.9%</span></td>
               <td><span className="n">83.4%</span></td>
             </tr>
           </tbody>
@@ -643,7 +643,7 @@ export function VariantA() {
         </Section>
 
         <Section id="benchmark" eyebrow="proof" title="Benchmarked, not vibes"
-          intro="Scored with the paper's official judge, against a funded cloud competitor.">
+          intro="Scored with the paper's judge prompts, next to a cloud service's published results.">
           <Benchmark />
         </Section>
 

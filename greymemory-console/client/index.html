@@ -4,17 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>greymemory — self-hosted memory engine for AI agents</title>
-    <meta name="description" content="greymemory is a self-hosted memory layer for AI agents: it extracts atomic memories from conversations, detects contradictions, supersedes stale facts while keeping history, and serves the current truth through hybrid search — all on SQLite, with any LLM you bring. Scores 80.0% on LongMemEval (vs a funded cloud startup's 83.4%)." />
+    <meta name="description" content="greymemory is a self-hosted memory layer for AI agents: it extracts atomic memories from conversations, detects contradictions, supersedes stale facts while keeping history, and serves the current truth through hybrid search — all on SQLite, with any LLM you bring. Scores 78.9% on a 90-question LongMemEval subset." />
     <meta name="author" content="Arunkumar Alagarsamy" />
 
     <!-- Open Graph / social + link-preview cards -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="greymemory — self-hosted memory engine for AI agents" />
-    <meta property="og:description" content="Memory that knows when facts change: atomic memories extracted from conversation, contradictions caught, stale facts superseded — history kept. Served from a single SQLite file to agents like Claude Code, OpenCode, or your own, with any LLM you bring. 80.0% on LongMemEval." />
+    <meta property="og:description" content="Memory that knows when facts change: atomic memories extracted from conversation, contradictions caught, stale facts superseded — history kept. Served from a single SQLite file to agents like Claude Code, OpenCode, or your own, with any LLM you bring. 78.9% on a 90-question LongMemEval subset." />
     <meta property="og:url" content="https://greymemory-arun-dev-des-projects.vercel.app/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="greymemory — self-hosted memory engine for AI agents" />
-    <meta name="twitter:description" content="Memory that knows when facts change — served from a single SQLite file to agents like Claude Code, OpenCode, or your own, with any LLM you bring. 80.0% on LongMemEval, self-hosted." />
+    <meta name="twitter:description" content="Memory that knows when facts change — served from a single SQLite file to agents like Claude Code, OpenCode, or your own, with any LLM you bring. 78.9% on a 90-question LongMemEval subset, self-hosted." />
 
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt — agent-readable site summary">
 
@@ -115,7 +115,7 @@
         </p>
 
         <h2>Benchmark results</h2>
-        <p>Scored on LongMemEval with the paper's official LLM-as-judge, against a funded cloud competitor (Supermemory) and the raw long-context baseline:</p>
+        <p>greymemory was scored on a 90-question LongMemEval subset (15 per category) with the paper's LLM-as-judge prompts. The long-context column is the paper's published baseline and the Supermemory column is its own published run, both shown for reference:</p>
         <table>
           <thead>
             <tr><th>Category</th><th>context window (GPT-4o)</th><th>greymemory</th><th>Supermemory (cloud)</th></tr>
@@ -127,14 +127,13 @@
             <tr><td>temporal-reasoning</td><td>45.1%</td><td>73.3%</td><td>76.7%</td></tr>
             <tr><td>single-session-preference</td><td>20.0%</td><td>66.7%</td><td>70.0%</td></tr>
             <tr><td>multi-session</td><td>44.3%</td><td>66.7%</td><td>71.4%</td></tr>
-            <tr><td><strong>overall</strong></td><td><strong>60.6%</strong></td><td><strong>80.0%</strong></td><td><strong>83.4%</strong></td></tr>
+            <tr><td><strong>overall</strong></td><td><strong>60.6%</strong></td><td><strong>78.9%</strong></td><td><strong>83.4%</strong></td></tr>
           </tbody>
         </table>
         <p>
-          96% of a funded cloud startup's accuracy — self-hosted, from SQLite, at <strong>$0.013 per session</strong>
-          of ingestion. The story: on the categories where a memory engine actually matters (preference, temporal,
-          multi-session) greymemory delivers <strong>+47, +28, +22</strong> points of lift over just dumping the
-          history into the context window.
+          Self-hosted, from SQLite, at <strong>$0.013 per session</strong>
+          of ingestion. These are separate runs on different question sets, so the columns are not a
+          head-to-head comparison.
         </p>
 
         <h2>Explore &amp; source</h2>

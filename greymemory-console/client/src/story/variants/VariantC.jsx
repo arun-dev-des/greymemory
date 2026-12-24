@@ -51,7 +51,7 @@ const HERO_METERS = [
 ]
 
 const HERO_STATS = [
-  ['80.0%', 'longmemeval overall'],
+  ['78.9%', 'longmemeval, 90 questions'],
   ['115k', 'tokens / haystack'],
   ['25,000+', 'memories in live demo'],
   ['1 file', 'sqlite · no cloud deps'],
@@ -533,14 +533,14 @@ function BenchPanel() {
       title="BENCHMARKED, NOT VIBES"
       note="paper's official LLM-as-judge · 115k-token haystacks"
       foot={[
-        ['questions', '90'],
+        ['questions', '90 (greymemory only)'],
         ['cost', '$0.013 / session ingestion'],
-        ['setup', 'self-hosted sqlite vs funded cloud service'],
+        ['setup', 'separate runs, not a head-to-head'],
       ]}
     >
       <table className="bench">
         <thead>
-          <tr><th>longmemeval category</th><th>greymemory</th><th>supermemory (cloud)</th></tr>
+          <tr><th>longmemeval category</th><th>greymemory</th><th>supermemory (published)</th></tr>
         </thead>
         <tbody>
           {BENCH.map(([cat, us, them]) => (
@@ -558,7 +558,7 @@ function BenchPanel() {
           ))}
           <tr className="total">
             <td>overall</td>
-            <td className="us"><span className="b-val">80.0%</span></td>
+            <td className="us"><span className="b-val">78.9%</span></td>
             <td><span className="b-val">83.4%</span></td>
           </tr>
         </tbody>

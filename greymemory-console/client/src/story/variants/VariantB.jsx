@@ -164,7 +164,7 @@ function Hero() {
       </div>
 
       <div className="vb-statband">
-        <div className="vb-stat"><span className="n">80.0%</span><span className="l">LongMemEval overall · official LLM-as-judge</span></div>
+        <div className="vb-stat"><span className="n">78.9%</span><span className="l">LongMemEval · 90 questions · LLM-as-judge</span></div>
         <div className="vb-stat"><span className="n">$0.013</span><span className="l">per session of ingestion</span></div>
         <div className="vb-stat"><span className="n">25,000+</span><span className="l">memories extracted across the 86-user benchmark run</span></div>
         <div className="vb-stat"><span className="n">1 file</span><span className="l">SQLite. No cloud, no lock-in.</span></div>
@@ -937,9 +937,8 @@ function BenchSection() {
     <Section no="06" kicker="proof" title={<>Benchmarked, not <em>vibes.</em></>}>
       <div className="vb-col">
         <p className="vb-body">
-          The story isn’t “three points behind a funded startup.” It’s the <b>lift over just using
-          the context window</b> — greymemory adds <b>+47</b> on preference, <b>+28</b> on temporal,
-          <b> +22</b> on multi-session, exactly the abilities a memory engine exists for.
+          greymemory answered <b>71 of 90</b> LongMemEval questions correctly. It was strongest on facts
+          from a single conversation and weakest on preferences and questions that span several.
         </p>
         <div className="vb-cp-scroll">
           <table className="vb-bench">
@@ -948,7 +947,7 @@ function BenchSection() {
                 <th>LongMemEval category</th>
                 <th className="num base">context window*</th>
                 <th className="num">greymemory</th>
-                <th className="num">Supermemory (cloud)</th>
+                <th className="num">Supermemory (published)</th>
               </tr>
             </thead>
             <tbody>
@@ -963,16 +962,16 @@ function BenchSection() {
               <tr className="total">
                 <td>overall</td>
                 <td className="num base">60.6%</td>
-                <td className="num us">80.0%</td>
+                <td className="num us">78.9%</td>
                 <td className="num them">83.4%</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div className="vb-footnotes">
-          <p>*The paper’s GPT-4o long-context baseline — the whole 115k-token history dumped into one prompt (a separate run, shown for scale). greymemory’s numbers are its 90-question subset; Supermemory’s are its published run.</p>
+          <p>*The paper’s GPT-4o long-context baseline — the whole 115k-token history dumped into one prompt (a separate run, shown for scale). greymemory’s numbers are from a 90-question subset, 15 per category (71 correct); Supermemory’s are its published run.</p>
           <p>Scored with the paper’s official LLM-as-judge; evidence sessions hidden among ~50 unrelated ones per 115k-token haystack.</p>
-          <p>96% of a funded cloud memory startup’s accuracy — self-hosted, from SQLite, with any LLM and embedder you bring.</p>
+          <p>One answer moves a greymemory category score by 6.7 points, so read the columns as context, not a head-to-head result.</p>
           <p><span className="vb-money">$0.013 / session</span> full ingestion cost, per-phase token attribution built in.</p>
         </div>
       </div>

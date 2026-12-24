@@ -66,7 +66,7 @@ function HeroSection() {
           <a className="story-btn" href="#how">How it works ↓</a>
         </div>
         <div className="story-hero-stats">
-          <div className="hero-stat"><div className="n">80.0%</div><div className="l">LongMemEval overall</div></div>
+          <div className="hero-stat"><div className="n">78.9%</div><div className="l">LongMemEval, 90 questions</div></div>
           <div className="hero-stat"><div className="n">115k</div><div className="l">tokens per haystack</div></div>
           <div className="hero-stat"><div className="n">25,000+</div><div className="l">memories in the live demo</div></div>
           <div className="hero-stat"><div className="n">1 file</div><div className="l">SQLite · no cloud deps</div></div>
@@ -509,7 +509,7 @@ function BenchmarkSection() {
     <div className="demo-frame">
       <table className="bench-table">
         <thead>
-          <tr><th>LongMemEval category</th><th>greymemory</th><th>Supermemory (cloud)</th></tr>
+          <tr><th>LongMemEval category</th><th>greymemory</th><th>Supermemory (published)</th></tr>
         </thead>
         <tbody>
           {BENCH.map(([cat, us, them]) => (
@@ -520,8 +520,8 @@ function BenchmarkSection() {
             </tr>
           ))}
           <tr className="total">
-            <td>overall (90 questions)</td>
-            <td className="us">80.0%</td>
+            <td>overall (greymemory: 71 of 90)</td>
+            <td className="us">78.9%</td>
             <td>83.4%</td>
           </tr>
         </tbody>
@@ -529,7 +529,7 @@ function BenchmarkSection() {
 
       <div className="bench-notes">
         <div className="bench-note"><b>The paper's own harness</b>500 curated questions across the five abilities, evidence sessions hidden among ~50 unrelated ones per 115k-token haystack, scored by the paper's official LLM-as-judge — plus session-level Recall@k / NDCG@k against gold sessions.</div>
-        <div className="bench-note"><b>Self-hosted vs cloud</b>96% of a funded cloud memory startup's accuracy — from SQLite on your own machine, with your own choice of LLM and embedder.</div>
+        <div className="bench-note"><b>How to read this</b>greymemory's scores are from a 90-question subset, 15 per category. Supermemory's are its own published run, so this is context, not a head-to-head result.</div>
         <div className="bench-note"><b>$0.013 / session</b>Full ingestion cost per conversation session, with per-phase token attribution built into the benchmark runner.</div>
       </div>
     </div>
@@ -607,8 +607,8 @@ export function StoryPage() {
           <div className="story-kicker">proof</div>
           <h2>Benchmarked, not <em>vibes</em></h2>
           <p className="story-lede">
-            Scored on LongMemEval with the paper's official judge, against a funded cloud
-            competitor. The hero question of the live demo — "how many engineers do I lead now?" —
+            Scored on LongMemEval with the paper's judge prompts, next to a cloud service's
+            published results. The hero question of the live demo — "how many engineers do I lead now?" —
             is itself a knowledge-update question from this benchmark.
           </p>
           <BenchmarkSection />

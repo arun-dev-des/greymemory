@@ -1,6 +1,6 @@
 # greymemory
 
-> A self-hosted memory engine for AI agents. It extracts atomic memories from conversations, detects contradictions, supersedes stale facts while keeping their full history, and serves the current truth through hybrid BM25 + vector search — all on SQLite, with any LLM and embedder you bring. No cloud dependency, no API lock-in, no data leaving your server. Scores 80.0% on LongMemEval, versus a funded cloud startup's 83.4%.
+> A self-hosted memory engine for AI agents. It extracts atomic memories from conversations, detects contradictions, supersedes stale facts while keeping their full history, and serves the current truth through hybrid BM25 + vector search — all on SQLite, with any LLM and embedder you bring. No cloud dependency, no API lock-in, no data leaving your server. Scores 78.9% on a 90-question LongMemEval subset.
 
 This site is a live, interactive knowledge-graph console rendered over a real [LongMemEval](https://arxiv.org/abs/2410.10813) ingestion (the full benchmark run is 25,000+ extracted memories across 86 users; the hosted demo serves four of those users, live from SQLite). The landing page walks the whole argument: the five memory abilities as worked conversation examples, ChatGPT (57.7%) vs Coze (33.0%) scored on the same questions, a reader-noise table (oracle context vs full history per model), an animated ingestion pipeline that resolves a real contradiction, the three edge types, a time-travel timeline you can scrub, and a retrieval walkthrough. At the bottom sits the real graph: hover a node to read the memory, click one to light its neighborhood (seed → EXTENDS expansion → supersession chain), and press the one-click "try" question to run a real `memory.search()` against the live database and watch retrieval light up the graph. Built for the Razorpay AI Builders challenge — proof of work over a résumé. Source: [github.com/arun-dev-des/greymemory](https://github.com/arun-dev-des/greymemory).
 
@@ -37,9 +37,9 @@ greymemory implements the LongMemEval paper's recommended optimization at all fo
 | temporal-reasoning | 45.1% | 73.3% | 76.7% |
 | single-session-preference | 20.0% | 66.7% | 70.0% |
 | multi-session | 44.3% | 66.7% | 71.4% |
-| overall | 60.6% | 80.0% | 83.4% |
+| overall | 60.6% | 78.9% (71/90) | 83.4% |
 
-96% of a funded cloud startup's accuracy — self-hosted, from SQLite, at $0.013 per session of ingestion. On the categories where a memory engine actually matters (preference, temporal, multi-session) greymemory delivers +47, +28, +22 points of lift over just dumping the history into the context window.
+greymemory was scored on a 90-question subset (15 per category). The long-context column is the paper's published baseline and the Supermemory column is its own published run, so the columns are not a head-to-head comparison. greymemory is self-hosted, from SQLite, at $0.013 per session of ingestion.
 
 ## Install
 
